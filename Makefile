@@ -8,15 +8,15 @@ all: bin/paint_array bin/paint_list
 
 # 履歴を配列で管理する版
 bin/paint_array: $(COMMON) src/history_array.c $(HEADERS)
-	mkdir -p bin
+	if not exist bin mkdir bin
 	$(CC) $(CFLAGS) -o $@ $(COMMON) src/history_array.c
 
 # 履歴を線形リストで管理する版
 bin/paint_list: $(COMMON) src/history_list.c $(HEADERS)
-	mkdir -p bin
+	if not exist bin mkdir bin
 	$(CC) $(CFLAGS) -o $@ $(COMMON) src/history_list.c
 
 clean:
-	rm -rf bin
+	if exist bin rmdir /s /q bin
 
 .PHONY: all clean
